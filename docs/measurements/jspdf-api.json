@@ -1,0 +1,2439 @@
+{
+  "generated": "2026-11-30",
+  "versions": {
+    "jspdf": "4.2.1",
+    "jspdf-autotable": "5.0.9"
+  },
+  "types": {
+    "jspdf": {
+      "Annotation": {
+        "type": "property",
+        "title": "property",
+        "bounds": "property",
+        "contents": "property",
+        "open": "property",
+        "color": "property",
+        "name": "property",
+        "top": "property",
+        "pageNumber": "property"
+      },
+      "TextWithLinkOptions": {
+        "pageNumber": "property",
+        "magFactor": "property",
+        "zoom": "property"
+      },
+      "AutoPrintInput": {
+        "variant": "property"
+      },
+      "Html2CanvasOptions": {
+        "async": "property",
+        "allowTaint": "property",
+        "backgroundColor": "property",
+        "canvas": "property",
+        "foreignObjectRendering": "property",
+        "ignoreElements": "method",
+        "imageTimeout": "property",
+        "letterRendering": "property",
+        "logging": "property",
+        "onclone": "property",
+        "proxy": "property",
+        "removeContainer": "property",
+        "scale": "property",
+        "svgRendering": "property",
+        "taintTest": "property",
+        "useCORS": "property",
+        "width": "property",
+        "height": "property",
+        "x": "property",
+        "y": "property",
+        "scrollX": "property",
+        "scrollY": "property",
+        "windowWidth": "property",
+        "windowHeight": "property"
+      },
+      "HTMLWorkerProgress": {
+        "val": "property",
+        "n": "property",
+        "ratio": "property",
+        "state": "property",
+        "stack": "property",
+        "__extends": [
+          "Promise"
+        ]
+      },
+      "HTMLWorker": {
+        "from": "method",
+        "progress": "property",
+        "error": "method",
+        "save": "method",
+        "set": "method",
+        "get": "method",
+        "doCallback": "method",
+        "outputImg": "method",
+        "outputPdf": "property",
+        "__extends": [
+          "Promise"
+        ]
+      },
+      "HTMLOptionImage": {
+        "type": "property",
+        "quality": "property"
+      },
+      "HTMLFontFace": {
+        "family": "property",
+        "style": "property",
+        "stretch": "property",
+        "weight": "property",
+        "src": "property"
+      },
+      "HTMLOptions": {
+        "callback": "method",
+        "margin": "property",
+        "autoPaging": "property",
+        "filename": "property",
+        "image": "property",
+        "html2canvas": "property",
+        "jsPDF": "property",
+        "x": "property",
+        "y": "property",
+        "width": "property",
+        "windowWidth": "property",
+        "fontFaces": "property"
+      },
+      "ViewerPreferencesInput": {
+        "HideToolbar": "property",
+        "HideMenubar": "property",
+        "HideWindowUI": "property",
+        "FitWindow": "property",
+        "CenterWindow": "property",
+        "DisplayDocTitle": "property",
+        "NonFullScreenPageMode": "property",
+        "Direction": "property",
+        "ViewArea": "property",
+        "ViewClip": "property",
+        "PrintArea": "property",
+        "PrintClip": "property",
+        "PrintScaling": "property",
+        "Duplex": "property",
+        "PickTrayByPDFSize": "property",
+        "PrintPageRange": "property",
+        "NumCopies": "property"
+      },
+      "Outline": {
+        "add": "method"
+      },
+      "OutlineItem": {
+        "title": "property",
+        "options": "property",
+        "children": "property"
+      },
+      "OutlineOptions": {
+        "pageNumber": "property"
+      },
+      "AcroFormField": {
+        "constructor": "method",
+        "showWhenPrinted": "property",
+        "x": "property",
+        "y": "property",
+        "width": "property",
+        "height": "property",
+        "fieldName": "property",
+        "fontName": "property",
+        "fontStyle": "property",
+        "fontSize": "property",
+        "maxFontSize": "property",
+        "color": "property",
+        "defaultValue": "property",
+        "value": "property",
+        "hasAnnotation": "property",
+        "readOnly": "property",
+        "required": "property",
+        "noExport": "property",
+        "textAlign": "property"
+      },
+      "AcroFormChoiceField": {
+        "topIndex": "property",
+        "getOptions": "method",
+        "setOptions": "method",
+        "addOption": "method",
+        "removeOption": "method",
+        "combo": "property",
+        "edit": "property",
+        "sort": "property",
+        "multiSelect": "property",
+        "doNotSpellCheck": "property",
+        "commitOnSelChange": "property",
+        "__extends": [
+          "AcroFormField"
+        ]
+      },
+      "AcroFormListBox": {
+        "__extends": [
+          "AcroFormChoiceField"
+        ]
+      },
+      "AcroFormComboBox": {
+        "__extends": [
+          "AcroFormListBox"
+        ]
+      },
+      "AcroFormEditBox": {
+        "__extends": [
+          "AcroFormComboBox"
+        ]
+      },
+      "AcroFormButton": {
+        "noToggleToOff": "property",
+        "radio": "property",
+        "pushButton": "property",
+        "radioIsUnison": "property",
+        "caption": "property",
+        "appearanceState": "property",
+        "__extends": [
+          "AcroFormField"
+        ]
+      },
+      "AcroFormPushButton": {
+        "__extends": [
+          "AcroFormButton"
+        ]
+      },
+      "AcroFormChildClass": {
+        "Parent": "property",
+        "optionName": "property",
+        "caption": "property",
+        "appearanceState": "property",
+        "__extends": [
+          "AcroFormField"
+        ]
+      },
+      "AcroFormRadioButton": {
+        "setAppearance": "method",
+        "createOption": "method",
+        "__extends": [
+          "AcroFormButton"
+        ]
+      },
+      "AcroFormCheckBox": {
+        "appearanceState": "property",
+        "__extends": [
+          "AcroFormButton"
+        ]
+      },
+      "AcroFormTextField": {
+        "multiline": "property",
+        "fileSelect": "property",
+        "doNotSpellCheck": "property",
+        "doNotScroll": "property",
+        "comb": "property",
+        "richText": "property",
+        "maxLength": "property",
+        "hasAppearanceStream": "property",
+        "__extends": [
+          "AcroFormField"
+        ]
+      },
+      "AcroFormPasswordField": {
+        "__extends": [
+          "AcroFormTextField"
+        ]
+      },
+      "Gradient": {
+        "addColorStop": "method",
+        "getColor": "method"
+      },
+      "Context2d": {
+        "autoPaging": "property",
+        "margin": "property",
+        "fillStyle": "property",
+        "filter": "property",
+        "font": "property",
+        "globalAlpha": "property",
+        "globalCompositeOperation": "property",
+        "imageSmoothingEnabled": "property",
+        "imageSmoothingQuality": "property",
+        "ignoreClearRect": "property",
+        "lastBreak": "property",
+        "lineCap": "property",
+        "lineDashOffset": "property",
+        "lineJoin": "property",
+        "lineWidth": "property",
+        "miterLimit": "property",
+        "pageBreaks": "property",
+        "pageWrapXEnabled": "property",
+        "pageWrapYEnabled": "property",
+        "posX": "property",
+        "posY": "property",
+        "shadowBlur": "property",
+        "shadowColor": "property",
+        "shadowOffsetX": "property",
+        "shadowOffsetY": "property",
+        "strokeStyle": "property",
+        "textAlign": "property",
+        "textBaseline": "property",
+        "arc": "method",
+        "arcTo": "method",
+        "beginPath": "method",
+        "bezierCurveTo": "method",
+        "clearRect": "method",
+        "clip": "method",
+        "clipEvenOdd": "method",
+        "closePath": "method",
+        "createLinearGradient": "method",
+        "createPattern": "method",
+        "createRadialGradient": "method",
+        "drawImage": "method",
+        "fill": "method",
+        "fillRect": "method",
+        "fillText": "method",
+        "lineTo": "method",
+        "measureText": "method",
+        "moveTo": "method",
+        "quadraticCurveTo": "method",
+        "rect": "method",
+        "restore": "method",
+        "rotate": "method",
+        "save": "method",
+        "scale": "method",
+        "setTransform": "method",
+        "stroke": "method",
+        "strokeRect": "method",
+        "strokeText": "method",
+        "transform": "method",
+        "translate": "method"
+      },
+      "ImageCompression": {
+        "__values": [
+          "NONE",
+          "FAST",
+          "MEDIUM",
+          "SLOW"
+        ]
+      },
+      "ColorSpace": {
+        "__values": [
+          "DeviceRGB",
+          "DeviceGray",
+          "DeviceCMYK",
+          "CalGray",
+          "CalRGB",
+          "Lab",
+          "ICCBased",
+          "Indexed",
+          "Pattern",
+          "Separation",
+          "DeviceN"
+        ]
+      },
+      "ImageFormat": {
+        "__values": [
+          "RGBA",
+          "UNKNOWN",
+          "PNG",
+          "TIFF",
+          "JPG",
+          "JPEG",
+          "JPEG2000",
+          "GIF87a",
+          "GIF89a",
+          "WEBP",
+          "BMP"
+        ]
+      },
+      "ImageOptions": {
+        "imageData": "property",
+        "x": "property",
+        "y": "property",
+        "width": "property",
+        "height": "property",
+        "alias": "property",
+        "compression": "property",
+        "rotation": "property",
+        "format": "property"
+      },
+      "ImageProperties": {
+        "alias": "property",
+        "width": "property",
+        "height": "property",
+        "colorSpace": "property",
+        "bitsPerComponent": "property",
+        "filter": "property",
+        "decodeParameters": "property",
+        "transparency": "property",
+        "palette": "property",
+        "sMask": "property",
+        "predictor": "property",
+        "index": "property",
+        "data": "property",
+        "fileType": "property"
+      },
+      "TextOptionsLight": {
+        "align": "property",
+        "angle": "property",
+        "baseline": "property",
+        "flags": "property",
+        "rotationDirection": "property",
+        "charSpace": "property",
+        "horizontalScale": "property",
+        "lineHeightFactor": "property",
+        "maxWidth": "property",
+        "renderingMode": "property",
+        "isInputVisual": "property",
+        "isOutputVisual": "property",
+        "isInputRtl": "property",
+        "isOutputRtl": "property",
+        "isSymmetricSwapping": "property"
+      },
+      "TextOptions": {
+        "text": "property",
+        "x": "property",
+        "y": "property",
+        "__extends": [
+          "TextOptionsLight"
+        ]
+      },
+      "TableRowData": {
+        "row": "property",
+        "data": "property"
+      },
+      "TableCellData": {
+        "row": "property",
+        "col": "property",
+        "data": "property"
+      },
+      "TableConfig": {
+        "printHeaders": "property",
+        "autoSize": "property",
+        "margins": "property",
+        "fontSize": "property",
+        "padding": "property",
+        "headerBackgroundColor": "property",
+        "headerTextColor": "property",
+        "rowStart": "method",
+        "cellStart": "method",
+        "css": "property"
+      },
+      "CellConfig": {
+        "name": "property",
+        "prompt": "property",
+        "align": "property",
+        "padding": "property",
+        "width": "property"
+      },
+      "EncryptionOptions": {
+        "userPassword": "property",
+        "ownerPassword": "property",
+        "userPermissions": "property"
+      },
+      "jsPDFOptions": {
+        "orientation": "property",
+        "unit": "property",
+        "format": "property",
+        "compress": "property",
+        "precision": "property",
+        "filters": "property",
+        "userUnit": "property",
+        "encryption": "property",
+        "putOnlyUsedFonts": "property",
+        "hotfixes": "property",
+        "floatPrecision": "property"
+      },
+      "Point": {
+        "x": "property",
+        "y": "property"
+      },
+      "Rectangle": {
+        "w": "property",
+        "h": "property",
+        "__extends": [
+          "Point"
+        ]
+      },
+      "PageInfo": {
+        "objId": "property",
+        "pageNumber": "property",
+        "pageContext": "property"
+      },
+      "Font": {
+        "id": "property",
+        "encoding": "property",
+        "fontName": "property",
+        "fontStyle": "property",
+        "isStandardFont": "property",
+        "metadata": "property",
+        "objectNumber": "property",
+        "postScriptName": "property"
+      },
+      "DocumentProperties": {
+        "title": "property",
+        "subject": "property",
+        "author": "property",
+        "keywords": "property",
+        "creator": "property"
+      },
+      "PatternData": {
+        "key": "property",
+        "matrix": "property",
+        "boundingBox": "property",
+        "xStep": "property",
+        "yStep": "property"
+      },
+      "RGBAData": {
+        "data": "property",
+        "width": "property",
+        "height": "property"
+      },
+      "PubSub": {
+        "subscribe": "method",
+        "unsubscribe": "method",
+        "publish": "method",
+        "getTopics": "method"
+      },
+      "jsPDF": {
+        "constructor": "method",
+        "CapJoinStyles": "property",
+        "version": "property",
+        "compatAPI": "method",
+        "advancedAPI": "method",
+        "isAdvancedAPI": "method",
+        "addFont": "method",
+        "addGState": "method",
+        "addPage": "method",
+        "beginFormObject": "method",
+        "circle": "method",
+        "clip": "method",
+        "discardPath": "method",
+        "deletePage": "method",
+        "doFormObject": "method",
+        "ellipse": "method",
+        "endFormObject": "method",
+        "f2": "method",
+        "f3": "method",
+        "getCharSpace": "method",
+        "getCreationDate": "method",
+        "getCurrentPageInfo": "method",
+        "getDrawColor": "method",
+        "getFileId": "method",
+        "getFillColor": "method",
+        "getFont": "method",
+        "getFontList": "method",
+        "getFontSize": "method",
+        "getFormObject": "method",
+        "getLineHeight": "method",
+        "getLineHeightFactor": "method",
+        "getLineWidth": "method",
+        "getNumberOfPages": "method",
+        "getPageInfo": "method",
+        "getR2L": "method",
+        "getStyle": "method",
+        "getTextColor": "method",
+        "insertPage": "method",
+        "line": "method",
+        "lines": "method",
+        "clipEvenOdd": "method",
+        "close": "method",
+        "stroke": "method",
+        "fill": "method",
+        "fillEvenOdd": "method",
+        "fillStroke": "method",
+        "fillStrokeEvenOdd": "method",
+        "moveTo": "method",
+        "lineTo": "method",
+        "curveTo": "method",
+        "movePage": "method",
+        "output": "method",
+        "pdfEscape": "method",
+        "path": "method",
+        "rect": "method",
+        "restoreGraphicsState": "method",
+        "roundedRect": "method",
+        "save": "method",
+        "saveGraphicsState": "method",
+        "setCharSpace": "method",
+        "setCreationDate": "method",
+        "setCurrentTransformationMatrix": "method",
+        "setDisplayMode": "method",
+        "setDocumentProperties": "method",
+        "setProperties": "method",
+        "setDrawColor": "method",
+        "setFileId": "method",
+        "setFillColor": "method",
+        "setFont": "method",
+        "setFontSize": "method",
+        "setGState": "method",
+        "setLineCap": "method",
+        "setLineDashPattern": "method",
+        "setLineHeightFactor": "method",
+        "setLineJoin": "method",
+        "setLineMiterLimit": "method",
+        "setLineWidth": "method",
+        "setPage": "method",
+        "setR2L": "method",
+        "setTextColor": "method",
+        "text": "method",
+        "triangle": "method",
+        "getHorizontalCoordinateString": "method",
+        "getVerticalCoordinateString": "method",
+        "internal": "property",
+        "addImage": "method",
+        "getImageProperties": "method",
+        "processArabic": "method",
+        "createAnnotation": "method",
+        "link": "method",
+        "textWithLink": "method",
+        "getTextWidth": "method",
+        "autoPrint": "method",
+        "addField": "method",
+        "AcroForm": "property",
+        "canvas": "property",
+        "setHeaderFunction": "method",
+        "getTextDimensions": "method",
+        "cellAddPage": "method",
+        "cell": "method",
+        "table": "method",
+        "calculateLineHeight": "method",
+        "setTableHeaderRow": "method",
+        "printHeaderRow": "method",
+        "context2d": "property",
+        "outline": "property",
+        "loadFile": "method",
+        "allowFsRead": "property",
+        "html": "method",
+        "addJS": "method",
+        "getCharWidthsArray": "method",
+        "getStringUnitWidth": "method",
+        "splitTextToSize": "method",
+        "addSvgAsImage": "method",
+        "setLanguage": "method",
+        "putTotalPages": "method",
+        "viewerPreferences": "method",
+        "existsFileInVFS": "method",
+        "addFileToVFS": "method",
+        "getFileFromVFS": "method",
+        "addMetadata": "method",
+        "Matrix": "method",
+        "matrixMult": "method",
+        "unitMatrix": "property",
+        "GState": "method",
+        "ShadingPattern": "method",
+        "TilingPattern": "method",
+        "addShadingPattern": "method",
+        "beginTilingPattern": "method",
+        "endTilingPattern": "method",
+        "API": "property"
+      },
+      "GState": {
+        "constructor": "method",
+        "opacity": "property",
+        "stroke-opacity": "property"
+      },
+      "Matrix": {
+        "a": "property",
+        "b": "property",
+        "c": "property",
+        "d": "property",
+        "e": "property",
+        "f": "property",
+        "sx": "property",
+        "shy": "property",
+        "shx": "property",
+        "sy": "property",
+        "tx": "property",
+        "ty": "property",
+        "join": "method",
+        "multiply": "method",
+        "decompose": "method",
+        "toString": "method",
+        "inversed": "method",
+        "applyToPoint": "method",
+        "applyToRectangle": "method",
+        "clone": "method"
+      },
+      "Pattern": {
+        "gState": "property",
+        "matrix": "property"
+      },
+      "ShadingPatterStop": {
+        "offset": "property",
+        "color": "property"
+      },
+      "ShadingPatternType": {
+        "__values": [
+          "axial",
+          "radial"
+        ]
+      },
+      "ShadingPattern": {
+        "constructor": "method",
+        "coords": "property",
+        "colors": "property",
+        "__extends": [
+          "Pattern"
+        ]
+      },
+      "TilingPattern": {
+        "constructor": "method",
+        "boundingBox": "property",
+        "xStep": "property",
+        "yStep": "property",
+        "__extends": [
+          "Pattern"
+        ]
+      },
+      "jsPDFAPI": {
+        "events": "property"
+      }
+    },
+    "jspdf-autotable": {
+      "MarginPadding": {
+        "top": "property",
+        "right": "property",
+        "bottom": "property",
+        "left": "property"
+      },
+      "HookData": {
+        "table": "property",
+        "pageNumber": "property",
+        "settings": "property",
+        "doc": "property",
+        "cursor": "property",
+        "constructor": "method"
+      },
+      "CellHookData": {
+        "cell": "property",
+        "row": "property",
+        "column": "property",
+        "section": "property",
+        "constructor": "method",
+        "__extends": [
+          "HookData"
+        ]
+      },
+      "ContentInput": {
+        "body": "property",
+        "head": "property",
+        "foot": "property",
+        "columns": "property"
+      },
+      "TableInput": {
+        "id": "property",
+        "settings": "property",
+        "styles": "property",
+        "hooks": "property",
+        "content": "property"
+      },
+      "Pos": {
+        "x": "property",
+        "y": "property"
+      },
+      "HookProps": {
+        "didParseCell": "property",
+        "willDrawCell": "property",
+        "didDrawCell": "property",
+        "willDrawPage": "property",
+        "didDrawPage": "property"
+      },
+      "Settings": {
+        "includeHiddenHtml": "property",
+        "useCss": "property",
+        "theme": "property",
+        "startY": "property",
+        "margin": "property",
+        "pageBreak": "property",
+        "rowPageBreak": "property",
+        "tableWidth": "property",
+        "showHead": "property",
+        "showFoot": "property",
+        "tableLineWidth": "property",
+        "tableLineColor": "property",
+        "horizontalPageBreak": "property",
+        "horizontalPageBreakBehaviour": "property",
+        "horizontalPageBreakRepeat": "property"
+      },
+      "StylesProps": {
+        "styles": "property",
+        "headStyles": "property",
+        "bodyStyles": "property",
+        "footStyles": "property",
+        "alternateRowStyles": "property",
+        "columnStyles": "property"
+      },
+      "ContentSettings": {
+        "body": "property",
+        "head": "property",
+        "foot": "property",
+        "columns": "property"
+      },
+      "Table": {
+        "id": "property",
+        "settings": "property",
+        "styles": "property",
+        "hooks": "property",
+        "columns": "property",
+        "head": "property",
+        "body": "property",
+        "foot": "property",
+        "pageNumber": "property",
+        "finalY": "property",
+        "startPageNumber": "property",
+        "constructor": "method",
+        "getHeadHeight": "method",
+        "getFootHeight": "method",
+        "allRows": "method",
+        "callCellHooks": "method",
+        "callEndPageHooks": "method",
+        "callWillDrawPageHooks": "method",
+        "getWidth": "method"
+      },
+      "Row": {
+        "raw": "property",
+        "element": "property",
+        "index": "property",
+        "section": "property",
+        "cells": "property",
+        "spansMultiplePages": "property",
+        "height": "property",
+        "constructor": "method",
+        "getMaxCellHeight": "method",
+        "hasRowSpan": "method",
+        "canEntireRowFit": "method",
+        "getMinimumRowHeight": "method"
+      },
+      "Section": {
+        "__values": [
+          "head",
+          "body",
+          "foot"
+        ]
+      },
+      "Cell": {
+        "raw": "property",
+        "styles": "property",
+        "text": "property",
+        "section": "property",
+        "colSpan": "property",
+        "rowSpan": "property",
+        "contentHeight": "property",
+        "contentWidth": "property",
+        "wrappedWidth": "property",
+        "minReadableWidth": "property",
+        "minWidth": "property",
+        "width": "property",
+        "height": "property",
+        "x": "property",
+        "y": "property",
+        "constructor": "method",
+        "getTextPos": "method",
+        "getContentHeight": "method",
+        "padding": "method"
+      },
+      "Column": {
+        "raw": "property",
+        "dataKey": "property",
+        "index": "property",
+        "wrappedWidth": "property",
+        "minReadableWidth": "property",
+        "minWidth": "property",
+        "width": "property",
+        "constructor": "method",
+        "getMaxCustomCellWidth": "method"
+      },
+      "LineWidths": {
+        "bottom": "property",
+        "top": "property",
+        "left": "property",
+        "right": "property"
+      },
+      "TextOptions": {
+        "isInputVisual": "property",
+        "isOutputVisual": "property",
+        "isInputRtl": "property",
+        "isOutputRtl": "property",
+        "isSymmetricSwapping": "property"
+      },
+      "FontStyle": {
+        "__values": [
+          "normal",
+          "bold",
+          "italic",
+          "bolditalic"
+        ]
+      },
+      "StandardFontType": {
+        "__values": [
+          "helvetica",
+          "times",
+          "courier"
+        ]
+      },
+      "HAlignType": {
+        "__values": [
+          "left",
+          "center",
+          "right",
+          "justify"
+        ]
+      },
+      "VAlignType": {
+        "__values": [
+          "top",
+          "middle",
+          "bottom"
+        ]
+      },
+      "OverflowType": {
+        "__values": [
+          "linebreak",
+          "ellipsize",
+          "visible",
+          "hidden"
+        ]
+      },
+      "CellWidthType": {
+        "__values": [
+          "auto",
+          "wrap"
+        ]
+      },
+      "Styles": {
+        "font": "property",
+        "fontStyle": "property",
+        "overflow": "property",
+        "fillColor": "property",
+        "textColor": "property",
+        "halign": "property",
+        "valign": "property",
+        "fontSize": "property",
+        "cellPadding": "property",
+        "lineColor": "property",
+        "lineWidth": "property",
+        "cellWidth": "property",
+        "minCellHeight": "property",
+        "minCellWidth": "property",
+        "textOptions": "property"
+      },
+      "ThemeType": {
+        "__values": [
+          "striped",
+          "grid",
+          "plain"
+        ]
+      },
+      "PageBreakType": {
+        "__values": [
+          "auto",
+          "avoid",
+          "always"
+        ]
+      },
+      "RowPageBreakType": {
+        "__values": [
+          "auto",
+          "avoid"
+        ]
+      },
+      "TableWidthType": {
+        "__values": [
+          "auto",
+          "wrap"
+        ]
+      },
+      "ShowHeadType": {
+        "__values": [
+          "everyPage",
+          "firstPage",
+          "never"
+        ]
+      },
+      "ShowFootType": {
+        "__values": [
+          "everyPage",
+          "lastPage",
+          "never"
+        ]
+      },
+      "HorizontalPageBreakBehaviourType": {
+        "__values": [
+          "immediately",
+          "afterAllRows"
+        ]
+      },
+      "UserOptions": {
+        "includeHiddenHtml": "property",
+        "useCss": "property",
+        "theme": "property",
+        "startY": "property",
+        "margin": "property",
+        "pageBreak": "property",
+        "rowPageBreak": "property",
+        "tableWidth": "property",
+        "showHead": "property",
+        "showFoot": "property",
+        "tableLineWidth": "property",
+        "tableLineColor": "property",
+        "tableId": "property",
+        "head": "property",
+        "body": "property",
+        "foot": "property",
+        "html": "property",
+        "columns": "property",
+        "horizontalPageBreak": "property",
+        "horizontalPageBreakRepeat": "property",
+        "horizontalPageBreakBehaviour": "property",
+        "styles": "property",
+        "bodyStyles": "property",
+        "headStyles": "property",
+        "footStyles": "property",
+        "alternateRowStyles": "property",
+        "columnStyles": "property",
+        "didParseCell": "property",
+        "willDrawCell": "property",
+        "didDrawCell": "property",
+        "willDrawPage": "property",
+        "didDrawPage": "property"
+      },
+      "CellDef": {
+        "rowSpan": "property",
+        "colSpan": "property",
+        "styles": "property",
+        "content": "property",
+        "_element": "property"
+      },
+      "HtmlRowInput": {
+        "_element": "property",
+        "constructor": "method",
+        "__extends": [
+          "Array"
+        ]
+      },
+      "Opts": {},
+      "DocHandler": {
+        "jsPDFDocument": "property",
+        "userStyles": "property",
+        "constructor": "method",
+        "setDefaults": "method",
+        "unifyColor": "property",
+        "applyStyles": "method",
+        "splitTextToSize": "method",
+        "rect": "method",
+        "getLastAutoTable": "method",
+        "getTextWidth": "method",
+        "getDocument": "method",
+        "setPage": "method",
+        "addPage": "method",
+        "getFontList": "method",
+        "getGlobalOptions": "method",
+        "getDocumentOptions": "method",
+        "pageSize": "method",
+        "scaleFactor": "method",
+        "getLineHeightFactor": "method",
+        "getLineHeight": "method",
+        "pageNumber": "method"
+      },
+      "__functions": {
+        "applyPlugin": "method",
+        "autoTable": "method",
+        "__createTable": "method",
+        "__drawTable": "method"
+      }
+    }
+  },
+  "runtime": {
+    "instance": [
+      [
+        "AcroForm",
+        "object"
+      ],
+      [
+        "AcroFormAppearance",
+        "object"
+      ],
+      [
+        "AcroFormButton",
+        "function"
+      ],
+      [
+        "AcroFormCheckBox",
+        "function"
+      ],
+      [
+        "AcroFormChoiceField",
+        "function"
+      ],
+      [
+        "AcroFormComboBox",
+        "function"
+      ],
+      [
+        "AcroFormEditBox",
+        "function"
+      ],
+      [
+        "AcroFormListBox",
+        "function"
+      ],
+      [
+        "AcroFormPasswordField",
+        "function"
+      ],
+      [
+        "AcroFormPushButton",
+        "function"
+      ],
+      [
+        "AcroFormRadioButton",
+        "function"
+      ],
+      [
+        "AcroFormTextField",
+        "function"
+      ],
+      [
+        "CapJoinStyles",
+        "object"
+      ],
+      [
+        "GState",
+        "function"
+      ],
+      [
+        "Matrix",
+        "function"
+      ],
+      [
+        "PDFObject",
+        "function"
+      ],
+      [
+        "ShadingPattern",
+        "function"
+      ],
+      [
+        "TTFFont",
+        "function"
+      ],
+      [
+        "TilingPattern",
+        "function"
+      ],
+      [
+        "addField",
+        "function"
+      ],
+      [
+        "addFileToVFS",
+        "function"
+      ],
+      [
+        "addFont",
+        "function"
+      ],
+      [
+        "addGState",
+        "function"
+      ],
+      [
+        "addImage",
+        "function"
+      ],
+      [
+        "addJS",
+        "function"
+      ],
+      [
+        "addMetadata",
+        "function"
+      ],
+      [
+        "addPage",
+        "function"
+      ],
+      [
+        "addShadingPattern",
+        "function"
+      ],
+      [
+        "addSvgAsImage",
+        "function"
+      ],
+      [
+        "advancedAPI",
+        "function"
+      ],
+      [
+        "allowFsRead",
+        "undefined"
+      ],
+      [
+        "autoPrint",
+        "function"
+      ],
+      [
+        "beginFormObject",
+        "function"
+      ],
+      [
+        "beginTilingPattern",
+        "function"
+      ],
+      [
+        "canvas",
+        "object"
+      ],
+      [
+        "cell",
+        "function"
+      ],
+      [
+        "cellAddPage",
+        "function"
+      ],
+      [
+        "circle",
+        "function"
+      ],
+      [
+        "clip",
+        "function"
+      ],
+      [
+        "clipEvenOdd",
+        "function"
+      ],
+      [
+        "close",
+        "function"
+      ],
+      [
+        "color_spaces",
+        "object"
+      ],
+      [
+        "comment",
+        "function"
+      ],
+      [
+        "compatAPI",
+        "function"
+      ],
+      [
+        "context2d",
+        "object"
+      ],
+      [
+        "createAnnotation",
+        "function"
+      ],
+      [
+        "curveTo",
+        "function"
+      ],
+      [
+        "decode",
+        "object"
+      ],
+      [
+        "deletePage",
+        "function"
+      ],
+      [
+        "discardPath",
+        "function"
+      ],
+      [
+        "doFormObject",
+        "function"
+      ],
+      [
+        "ellipse",
+        "function"
+      ],
+      [
+        "endFormObject",
+        "function"
+      ],
+      [
+        "endTilingPattern",
+        "function"
+      ],
+      [
+        "existsFileInVFS",
+        "function"
+      ],
+      [
+        "f2",
+        "function"
+      ],
+      [
+        "fill",
+        "function"
+      ],
+      [
+        "fillEvenOdd",
+        "function"
+      ],
+      [
+        "fillStroke",
+        "function"
+      ],
+      [
+        "fillStrokeEvenOdd",
+        "function"
+      ],
+      [
+        "getCharSpace",
+        "function"
+      ],
+      [
+        "getCharWidthsArray",
+        "function"
+      ],
+      [
+        "getCreationDate",
+        "function"
+      ],
+      [
+        "getCurrentPageInfo",
+        "function"
+      ],
+      [
+        "getDrawColor",
+        "function"
+      ],
+      [
+        "getFileFromVFS",
+        "function"
+      ],
+      [
+        "getFileId",
+        "function"
+      ],
+      [
+        "getFillColor",
+        "function"
+      ],
+      [
+        "getFont",
+        "function"
+      ],
+      [
+        "getFontList",
+        "function"
+      ],
+      [
+        "getFontSize",
+        "function"
+      ],
+      [
+        "getFormObject",
+        "function"
+      ],
+      [
+        "getHorizontalCoordinateString",
+        "function"
+      ],
+      [
+        "getImageProperties",
+        "function"
+      ],
+      [
+        "getLineHeight",
+        "function"
+      ],
+      [
+        "getLineHeightFactor",
+        "function"
+      ],
+      [
+        "getLineWidth",
+        "function"
+      ],
+      [
+        "getNumberOfPages",
+        "function"
+      ],
+      [
+        "getPageHeight",
+        "function"
+      ],
+      [
+        "getPageInfo",
+        "function"
+      ],
+      [
+        "getPageWidth",
+        "function"
+      ],
+      [
+        "getR2L",
+        "function"
+      ],
+      [
+        "getStringUnitWidth",
+        "function"
+      ],
+      [
+        "getStyle",
+        "function"
+      ],
+      [
+        "getTextColor",
+        "function"
+      ],
+      [
+        "getTextDimensions",
+        "function"
+      ],
+      [
+        "getTextWidth",
+        "function"
+      ],
+      [
+        "getVerticalCoordinateString",
+        "function"
+      ],
+      [
+        "hpf",
+        "function"
+      ],
+      [
+        "html",
+        "function"
+      ],
+      [
+        "identityMatrix",
+        "object"
+      ],
+      [
+        "image_compression",
+        "object"
+      ],
+      [
+        "insertPage",
+        "function"
+      ],
+      [
+        "internal",
+        "object"
+      ],
+      [
+        "isAdvancedAPI",
+        "function"
+      ],
+      [
+        "line",
+        "function"
+      ],
+      [
+        "lineTo",
+        "function"
+      ],
+      [
+        "lines",
+        "function"
+      ],
+      [
+        "link",
+        "function"
+      ],
+      [
+        "loadFile",
+        "function"
+      ],
+      [
+        "loadImageFile",
+        "function"
+      ],
+      [
+        "matrixMult",
+        "function"
+      ],
+      [
+        "movePage",
+        "function"
+      ],
+      [
+        "moveTo",
+        "function"
+      ],
+      [
+        "outline",
+        "object"
+      ],
+      [
+        "output",
+        "function"
+      ],
+      [
+        "path",
+        "function"
+      ],
+      [
+        "pdfEscape",
+        "function"
+      ],
+      [
+        "pdfEscape16",
+        "function"
+      ],
+      [
+        "printHeaderRow",
+        "function"
+      ],
+      [
+        "processArabic",
+        "function"
+      ],
+      [
+        "processBMP",
+        "function"
+      ],
+      [
+        "processDataByFilters",
+        "function"
+      ],
+      [
+        "processGIF87A",
+        "function"
+      ],
+      [
+        "processGIF89A",
+        "function"
+      ],
+      [
+        "processJPEG",
+        "function"
+      ],
+      [
+        "processPNG",
+        "function"
+      ],
+      [
+        "processRGBA",
+        "function"
+      ],
+      [
+        "processWEBP",
+        "function"
+      ],
+      [
+        "putTotalPages",
+        "function"
+      ],
+      [
+        "rect",
+        "function"
+      ],
+      [
+        "restoreGraphicsState",
+        "function"
+      ],
+      [
+        "roundToPrecision",
+        "function"
+      ],
+      [
+        "roundedRect",
+        "function"
+      ],
+      [
+        "save",
+        "function"
+      ],
+      [
+        "saveGraphicsState",
+        "function"
+      ],
+      [
+        "scale",
+        "function"
+      ],
+      [
+        "setCharSpace",
+        "function"
+      ],
+      [
+        "setCreationDate",
+        "function"
+      ],
+      [
+        "setCurrentTransformationMatrix",
+        "function"
+      ],
+      [
+        "setDefaultPathOperation",
+        "function"
+      ],
+      [
+        "setDisplayMode",
+        "function"
+      ],
+      [
+        "setDocumentProperties",
+        "function"
+      ],
+      [
+        "setDrawColor",
+        "function"
+      ],
+      [
+        "setFileId",
+        "function"
+      ],
+      [
+        "setFillColor",
+        "function"
+      ],
+      [
+        "setFont",
+        "function"
+      ],
+      [
+        "setFontSize",
+        "function"
+      ],
+      [
+        "setGState",
+        "function"
+      ],
+      [
+        "setHeaderFunction",
+        "function"
+      ],
+      [
+        "setLanguage",
+        "function"
+      ],
+      [
+        "setLineCap",
+        "function"
+      ],
+      [
+        "setLineDash",
+        "function"
+      ],
+      [
+        "setLineDashPattern",
+        "function"
+      ],
+      [
+        "setLineHeightFactor",
+        "function"
+      ],
+      [
+        "setLineJoin",
+        "function"
+      ],
+      [
+        "setLineMiterLimit",
+        "function"
+      ],
+      [
+        "setLineWidth",
+        "function"
+      ],
+      [
+        "setMiterLimit",
+        "function"
+      ],
+      [
+        "setPage",
+        "function"
+      ],
+      [
+        "setPageHeight",
+        "function"
+      ],
+      [
+        "setPageWidth",
+        "function"
+      ],
+      [
+        "setPrecision",
+        "function"
+      ],
+      [
+        "setProperties",
+        "function"
+      ],
+      [
+        "setR2L",
+        "function"
+      ],
+      [
+        "setTableHeaderRow",
+        "function"
+      ],
+      [
+        "setTextColor",
+        "function"
+      ],
+      [
+        "splitTextToSize",
+        "function"
+      ],
+      [
+        "stroke",
+        "function"
+      ],
+      [
+        "table",
+        "function"
+      ],
+      [
+        "text",
+        "function"
+      ],
+      [
+        "textWithLink",
+        "function"
+      ],
+      [
+        "triangle",
+        "function"
+      ],
+      [
+        "unitMatrix",
+        "object"
+      ],
+      [
+        "viewerPreferences",
+        "function"
+      ]
+    ],
+    "api": [
+      [
+        "AcroForm",
+        "object"
+      ],
+      [
+        "AcroFormAppearance",
+        "object"
+      ],
+      [
+        "AcroFormButton",
+        "function"
+      ],
+      [
+        "AcroFormCheckBox",
+        "function"
+      ],
+      [
+        "AcroFormChoiceField",
+        "function"
+      ],
+      [
+        "AcroFormComboBox",
+        "function"
+      ],
+      [
+        "AcroFormEditBox",
+        "function"
+      ],
+      [
+        "AcroFormListBox",
+        "function"
+      ],
+      [
+        "AcroFormPasswordField",
+        "function"
+      ],
+      [
+        "AcroFormPushButton",
+        "function"
+      ],
+      [
+        "AcroFormRadioButton",
+        "function"
+      ],
+      [
+        "AcroFormTextField",
+        "function"
+      ],
+      [
+        "PDFObject",
+        "function"
+      ],
+      [
+        "TTFFont",
+        "function"
+      ],
+      [
+        "__acroform__",
+        "object"
+      ],
+      [
+        "__addimage__",
+        "object"
+      ],
+      [
+        "__arabicParser__",
+        "object"
+      ],
+      [
+        "__fontmetrics__",
+        "object"
+      ],
+      [
+        "addField",
+        "function"
+      ],
+      [
+        "addFileToVFS",
+        "function"
+      ],
+      [
+        "addImage",
+        "function"
+      ],
+      [
+        "addJS",
+        "function"
+      ],
+      [
+        "addMetadata",
+        "function"
+      ],
+      [
+        "addSvgAsImage",
+        "function"
+      ],
+      [
+        "allowFsRead",
+        "undefined"
+      ],
+      [
+        "autoPrint",
+        "function"
+      ],
+      [
+        "cell",
+        "function"
+      ],
+      [
+        "cellAddPage",
+        "function"
+      ],
+      [
+        "color_spaces",
+        "object"
+      ],
+      [
+        "createAnnotation",
+        "function"
+      ],
+      [
+        "decode",
+        "object"
+      ],
+      [
+        "events",
+        "object"
+      ],
+      [
+        "existsFileInVFS",
+        "function"
+      ],
+      [
+        "getCharWidthsArray",
+        "function"
+      ],
+      [
+        "getFileFromVFS",
+        "function"
+      ],
+      [
+        "getImageProperties",
+        "function"
+      ],
+      [
+        "getStringUnitWidth",
+        "function"
+      ],
+      [
+        "getTextDimensions",
+        "function"
+      ],
+      [
+        "getTextWidth",
+        "function"
+      ],
+      [
+        "html",
+        "function"
+      ],
+      [
+        "image_compression",
+        "object"
+      ],
+      [
+        "link",
+        "function"
+      ],
+      [
+        "loadFile",
+        "function"
+      ],
+      [
+        "loadImageFile",
+        "function"
+      ],
+      [
+        "pdfEscape16",
+        "function"
+      ],
+      [
+        "printHeaderRow",
+        "function"
+      ],
+      [
+        "processArabic",
+        "function"
+      ],
+      [
+        "processBMP",
+        "function"
+      ],
+      [
+        "processDataByFilters",
+        "function"
+      ],
+      [
+        "processGIF87A",
+        "function"
+      ],
+      [
+        "processGIF89A",
+        "function"
+      ],
+      [
+        "processJPEG",
+        "function"
+      ],
+      [
+        "processPNG",
+        "function"
+      ],
+      [
+        "processRGBA",
+        "function"
+      ],
+      [
+        "processWEBP",
+        "function"
+      ],
+      [
+        "putTotalPages",
+        "function"
+      ],
+      [
+        "setHeaderFunction",
+        "function"
+      ],
+      [
+        "setLanguage",
+        "function"
+      ],
+      [
+        "setLineDash",
+        "function"
+      ],
+      [
+        "setLineDashPattern",
+        "function"
+      ],
+      [
+        "setTableHeaderRow",
+        "function"
+      ],
+      [
+        "splitTextToSize",
+        "function"
+      ],
+      [
+        "table",
+        "function"
+      ],
+      [
+        "textWithLink",
+        "function"
+      ],
+      [
+        "viewerPreferences",
+        "function"
+      ]
+    ],
+    "statics": [
+      [
+        "API",
+        "object"
+      ],
+      [
+        "AcroForm",
+        "object"
+      ],
+      [
+        "__bidiEngine__",
+        "function"
+      ],
+      [
+        "arguments",
+        "object"
+      ],
+      [
+        "caller",
+        "object"
+      ],
+      [
+        "getPageSize",
+        "function"
+      ],
+      [
+        "version",
+        "string"
+      ]
+    ],
+    "acroForm": [
+      "Appearance",
+      "Button",
+      "CheckBox",
+      "ChoiceField",
+      "ComboBox",
+      "EditBox",
+      "ListBox",
+      "PasswordField",
+      "PushButton",
+      "RadioButton",
+      "TextField"
+    ],
+    "context2d": [
+      [
+        "arc",
+        "function"
+      ],
+      [
+        "arcTo",
+        "function"
+      ],
+      [
+        "autoPaging",
+        "boolean"
+      ],
+      [
+        "beginPath",
+        "function"
+      ],
+      [
+        "bezierCurveTo",
+        "function"
+      ],
+      [
+        "canvas",
+        "object"
+      ],
+      [
+        "clearRect",
+        "function"
+      ],
+      [
+        "clip",
+        "function"
+      ],
+      [
+        "closePath",
+        "function"
+      ],
+      [
+        "createLinearGradient",
+        "function"
+      ],
+      [
+        "createPattern",
+        "function"
+      ],
+      [
+        "createRadialGradient",
+        "function"
+      ],
+      [
+        "ctx",
+        "object"
+      ],
+      [
+        "ctxStack",
+        "object"
+      ],
+      [
+        "drawImage",
+        "function"
+      ],
+      [
+        "fill",
+        "function"
+      ],
+      [
+        "fillRect",
+        "function"
+      ],
+      [
+        "fillStyle",
+        "string"
+      ],
+      [
+        "fillText",
+        "function"
+      ],
+      [
+        "font",
+        "string"
+      ],
+      [
+        "fontFaces",
+        "object"
+      ],
+      [
+        "getLineDash",
+        "function"
+      ],
+      [
+        "globalAlpha",
+        "number"
+      ],
+      [
+        "globalCompositeOperation",
+        "string"
+      ],
+      [
+        "ignoreClearRect",
+        "boolean"
+      ],
+      [
+        "lastBreak",
+        "number"
+      ],
+      [
+        "lineCap",
+        "string"
+      ],
+      [
+        "lineDash",
+        "object"
+      ],
+      [
+        "lineDashOffset",
+        "number"
+      ],
+      [
+        "lineJoin",
+        "string"
+      ],
+      [
+        "lineTo",
+        "function"
+      ],
+      [
+        "lineWidth",
+        "number"
+      ],
+      [
+        "margin",
+        "object"
+      ],
+      [
+        "measureText",
+        "function"
+      ],
+      [
+        "miterLimit",
+        "number"
+      ],
+      [
+        "moveTo",
+        "function"
+      ],
+      [
+        "pageBreaks",
+        "object"
+      ],
+      [
+        "pageWrapXEnabled",
+        "boolean"
+      ],
+      [
+        "pageWrapYEnabled",
+        "boolean"
+      ],
+      [
+        "path",
+        "object"
+      ],
+      [
+        "pdf",
+        "object"
+      ],
+      [
+        "posX",
+        "number"
+      ],
+      [
+        "posY",
+        "number"
+      ],
+      [
+        "quadraticCurveTo",
+        "function"
+      ],
+      [
+        "rect",
+        "function"
+      ],
+      [
+        "restore",
+        "function"
+      ],
+      [
+        "rotate",
+        "function"
+      ],
+      [
+        "save",
+        "function"
+      ],
+      [
+        "scale",
+        "function"
+      ],
+      [
+        "setLineDash",
+        "function"
+      ],
+      [
+        "setTransform",
+        "function"
+      ],
+      [
+        "stroke",
+        "function"
+      ],
+      [
+        "strokeRect",
+        "function"
+      ],
+      [
+        "strokeStyle",
+        "string"
+      ],
+      [
+        "strokeText",
+        "function"
+      ],
+      [
+        "textAlign",
+        "string"
+      ],
+      [
+        "textBaseline",
+        "string"
+      ],
+      [
+        "toDataURL",
+        "function"
+      ],
+      [
+        "transform",
+        "function"
+      ],
+      [
+        "translate",
+        "function"
+      ]
+    ],
+    "internal": [
+      [
+        "Matrix",
+        "function"
+      ],
+      [
+        "Point",
+        "function"
+      ],
+      [
+        "Rectangle",
+        "function"
+      ],
+      [
+        "collections",
+        "object"
+      ],
+      [
+        "encryption",
+        "object"
+      ],
+      [
+        "encryptionOptions",
+        "object"
+      ],
+      [
+        "events",
+        "object"
+      ],
+      [
+        "f2",
+        "function"
+      ],
+      [
+        "f3",
+        "function"
+      ],
+      [
+        "getCharSpace",
+        "function"
+      ],
+      [
+        "getCoordinateString",
+        "function"
+      ],
+      [
+        "getCurrentPageInfo",
+        "function"
+      ],
+      [
+        "getEncryptor",
+        "function"
+      ],
+      [
+        "getFilters",
+        "function"
+      ],
+      [
+        "getFont",
+        "function"
+      ],
+      [
+        "getFontSize",
+        "function"
+      ],
+      [
+        "getHorizontalCoordinate",
+        "function"
+      ],
+      [
+        "getLineHeight",
+        "function"
+      ],
+      [
+        "getLineHeightFactor",
+        "function"
+      ],
+      [
+        "getLineWidth",
+        "function"
+      ],
+      [
+        "getNumberOfPages",
+        "function"
+      ],
+      [
+        "getPDFVersion",
+        "function"
+      ],
+      [
+        "getPageInfo",
+        "function"
+      ],
+      [
+        "getPageInfoByObjId",
+        "function"
+      ],
+      [
+        "getStyle",
+        "function"
+      ],
+      [
+        "getTextColor",
+        "function"
+      ],
+      [
+        "getVerticalCoordinate",
+        "function"
+      ],
+      [
+        "getVerticalCoordinateString",
+        "function"
+      ],
+      [
+        "hasHotfix",
+        "function"
+      ],
+      [
+        "newAdditionalObject",
+        "function"
+      ],
+      [
+        "newObject",
+        "function"
+      ],
+      [
+        "newObjectDeferred",
+        "function"
+      ],
+      [
+        "newObjectDeferredBegin",
+        "function"
+      ],
+      [
+        "out",
+        "function"
+      ],
+      [
+        "output",
+        "function"
+      ],
+      [
+        "pageSize",
+        "object"
+      ],
+      [
+        "pages",
+        "object"
+      ],
+      [
+        "pdfEscape",
+        "function"
+      ],
+      [
+        "putStream",
+        "function"
+      ],
+      [
+        "scaleFactor",
+        "number"
+      ],
+      [
+        "write",
+        "function"
+      ]
+    ],
+    "internalPageSize": [
+      "getHeight",
+      "getWidth",
+      "height",
+      "setHeight",
+      "setWidth",
+      "width"
+    ],
+    "outputTypes": [
+      "arraybuffer",
+      "blob",
+      "bloburi",
+      "bloburl",
+      "datauristring",
+      "dataurlstring",
+      "datauri",
+      "dataurl",
+      "dataurlnewwindow",
+      "pdfobjectnewwindow",
+      "pdfjsnewwindow"
+    ]
+  }
+}

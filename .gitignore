@@ -1,0 +1,14 @@
+node_modules/
+dist-lib/
+coverage/
+tests/output/
+.compare/
+*.tgz
+.env*
+reports/
+.stryker-tmp/
+etc/*.new.md
+examples/output/
+.vitest/
+
+x.pdf

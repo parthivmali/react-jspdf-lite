@@ -1,0 +1,106 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 3 * * *' # nightly: full-size tests, mutation testing, comparison
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: check (Node ${{ matrix.node }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils qpdf
+        if: runner.os == 'Linux'
+      - run: npm ci
+      # Chromium runs the bundled consumer apps (Vite, webpack, Rollup, esbuild) in npm run consumers.
+      - run: npx playwright install --with-deps chromium
+      # lint, typecheck, build, 100% coverage, ignores, issue ledger, API report + coverage map,
+      # size budgets, pack check, publint/attw, clean-install consumers
+      - run: npm run check
+      - run: npm audit --audit-level=low
+
+  timezones:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        tz: [UTC, America/New_York, Asia/Kolkata, Australia/Lord_Howe]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build:lib
+      - run: npm test
+        env:
+          TZ: ${{ matrix.tz }}
+
+  consumers:
+    name: consumers (Node ESM/require, TS bundler/node16/nodenext, Vite, webpack, Rollup, esbuild, Next.js)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build:lib
+      - run: npm run consumers
+
+  browsers:
+    name: browsers (Chromium, Firefox, WebKit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run test:browser
+
+  nightly:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build:lib
+      - run: npm run test:full
+      - run: npm run mutation
+      - run: npm run compare
+      - run: npm run issues:fetch && npm run issues:sync && npm run issues:check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nightly-reports
+          path: |
+            reports/mutation/
+            docs/COMPARISON.md
+            docs/measurements/
+            tests/issues/ledger.json

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jspdf-lite – live demo</title>
+<style>
+  :root { --ink:#1f2328; --mute:#59636e; --line:#d1d9e0; --bg:#f6f8fa; --brand:#1f6feb; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:#fff; }
+  header { padding:28px 20px 8px; max-width:1100px; margin:0 auto; }
+  h1 { margin:0 0 4px; font-size:26px; }
+  header p { margin:0; color:var(--mute); }
+  header a { color:var(--brand); }
+  main { max-width:1100px; margin:0 auto; padding:16px 20px 40px; display:grid; grid-template-columns:minmax(0,380px) minmax(0,1fr); gap:20px; }
+  @media (max-width:820px) { main { grid-template-columns:1fr; } }
+  section { border:1px solid var(--line); border-radius:10px; padding:16px; background:#fff; }
+  h2 { margin:0 0 10px; font-size:15px; }
+  label { display:block; font-size:13px; color:var(--mute); margin:10px 0 3px; }
+  input, textarea { width:100%; font:inherit; padding:7px 9px; border:1px solid var(--line); border-radius:6px; }
+  textarea { font-family:ui-monospace,Consolas,monospace; font-size:13px; min-height:110px; resize:vertical; }
+  .row { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+  button { font:inherit; padding:8px 14px; border-radius:6px; border:1px solid var(--line); background:var(--bg); cursor:pointer; }
+  button.primary { background:var(--brand); border-color:var(--brand); color:#fff; }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  #preview { width:100%; height:620px; border:1px solid var(--line); border-radius:6px; background:var(--bg); }
+  #stats { display:flex; gap:18px; flex-wrap:wrap; margin:0 0 10px; font-size:13px; color:var(--mute); }
+  #stats b { color:var(--ink); }
+  #error { color:#cf222e; font-size:13px; min-height:18px; margin-top:8px; }
+  pre { margin:0; padding:12px; background:var(--bg); border-radius:6px; overflow:auto; font-size:12.5px; line-height:1.45; }
+  .full { grid-column:1 / -1; }
+</style>
+</head>
+<body>
+<header>
+  <h1>jspdf-lite <span style="font-weight:400;color:var(--mute)">live demo</span></h1>
+  <p>A lightweight, zero-dependency PDF generator for browsers and Node. Edit the fields, press <b>Generate</b>:
+     the PDF is built <b>in your browser</b> by the real package, nothing is uploaded.
+     <a href="https://www.npmjs.com/package/jspdf-lite">npm page</a></p>
+</header>
+<main>
+  <section>
+    <h2>1. Edit the invoice</h2>
+    <label for="title">Title</label>
+    <input id="title" value="Invoice #1042">
+    <label for="billto">Billed to</label>
+    <input id="billto" value="Café Müller GmbH">
+    <label for="items">Items (one per line: name | quantity | price)</label>
+    <textarea id="items" spellcheck="false">Design work | 12 | 85
+Development | 30 | 95
+Hosting (12 months) | 1 | 240
+Support plan | 1 | 480</textarea>
+    <div class="row">
+      <button id="gen" class="primary">Generate PDF</button>
+      <button id="dl" disabled>Download</button>
+      <button id="open" disabled>Open in new tab</button>
+    </div>
+    <div id="error" role="alert"></div>
+  </section>
+  <section>
+    <h2>2. Result</h2>
+    <div id="stats"><span>Size: <b id="s-size">–</b></span><span>Built in: <b id="s-time">–</b></span><span>Pages: <b id="s-pages">–</b></span></div>
+    <iframe id="preview" title="PDF preview"></iframe>
+    <p style="margin:8px 0 0;font-size:12.5px;color:var(--mute)">Preview empty? Some browsers (mostly phones) do not show PDFs inline. Use <b>Download</b> or <b>Open in new tab</b>.</p>
+  </section>
+  <section class="full">
+    <h2>3. The code behind it</h2>
+<pre>import { createPdf, setFont, setFontSize, setFillColor, setTextColor, text, rect, line, toBlob } from 'jspdf-lite'
+import { deflate } from 'jspdf-lite/compress'
+
+const doc = createPdf({ format: 'a4', unit: 'mm', compress: deflate })
+setFillColor(doc, '#1f6feb'); rect(doc, 0, 0, 210, 28, 'F')
+setTextColor(doc, '#ffffff'); setFont(doc, 'helvetica', 'bold'); setFontSize(doc, 22)
+text(doc, 'Invoice #1042', 15, 18)
+// ... items, totals, footer ...
+const blob = toBlob(doc)            // or toBytes(doc), or save(doc, 'invoice.pdf') from 'jspdf-lite/browser'</pre>
+  </section>
+</main>
+<script type="module">
+// Loads the package files shipped next to this page (works from unpkg.com and from a local copy of the package).
+import { createPdf, setFont, setFontSize, setFillColor, setDrawColor, setTextColor, setLineWidth, text, rect, line,
+         roundedRect, getTextWidth, addPage, getNumberOfPages, setDocumentProperties, putTotalPages, setPage, toBlob } from '../entries/index.js'
+import { deflate } from '../entries/compress.js'
+
+const $ = (id) => document.getElementById(id)
+let blobUrl = null, blob = null
+
+function parseItems(raw) {
+  const items = []
+  for (const l of raw.split('\n')) {
+    if (!l.trim()) continue
+    const [name = '', qty = '1', price = '0'] = l.split('|').map((s) => s.trim())
+    const q = Number(qty), p = Number(price)
+    if (!Number.isFinite(q) || !Number.isFinite(p)) throw new Error(`Quantity and price must be numbers: "${l}"`)
+    items.push([name, q, p])
+  }
+  if (!items.length) throw new Error('Add at least one item.')
+  return items
+}
+
+function build() {
+  const title = $('title').value, billTo = $('billto').value, items = parseItems($('items').value)
+  const doc = createPdf({ format: 'a4', unit: 'mm', compress: deflate })
+  setDocumentProperties(doc, { title, author: 'jspdf-lite demo' })
+  putTotalPages(doc, '{total}')
+
+  setFillColor(doc, '#1f6feb'); rect(doc, 0, 0, 210, 28, 'F')
+  setTextColor(doc, '#ffffff'); setFont(doc, 'helvetica', 'bold'); setFontSize(doc, 22)
+  text(doc, title, 15, 18)
+  setFontSize(doc, 10); setFont(doc, 'helvetica', 'normal')
+  text(doc, new Date().toISOString().slice(0, 10), 195, 18, { align: 'right' })
+
+  setTextColor(doc, '#222222'); setFontSize(doc, 11)
+  text(doc, ['Billed to:', billTo], 15, 42)
+
+  let y = 70
+  const header = () => {
+    setFillColor(doc, '#eef2f8'); rect(doc, 15, y - 6, 180, 9, 'F')
+    setFont(doc, 'helvetica', 'bold')
+    text(doc, 'Item', 18, y); text(doc, 'Qty', 130, y, { align: 'right' })
+    text(doc, 'Price', 160, y, { align: 'right' }); text(doc, 'Total', 192, y, { align: 'right' })
+    setFont(doc, 'helvetica', 'normal')
+  }
+  header()
+  setDrawColor(doc, '#d0d7de'); setLineWidth(doc, 0.2)
+  let sum = 0
+  for (const [name, qty, price] of items) {
+    y += 10
+    if (y > 270) { addPage(doc); y = 25; header(); y += 10 }
+    const total = qty * price
+    sum += total
+    text(doc, name, 18, y); text(doc, String(qty), 130, y, { align: 'right' })
+    text(doc, `€${price.toFixed(2)}`, 160, y, { align: 'right' }); text(doc, `€${total.toFixed(2)}`, 192, y, { align: 'right' })
+    line(doc, 15, y + 3, 195, y + 3)
+  }
+  y += 14
+  if (y > 275) { addPage(doc); y = 25 }
+  setFont(doc, 'helvetica', 'bold'); setFontSize(doc, 13)
+  const label = `Total due: €${sum.toFixed(2)}`
+  const w = getTextWidth(doc, label)
+  roundedRect(doc, 192 - w - 6, y - 7, w + 9, 11, 2, 2, 'S')
+  text(doc, label, 192, y, { align: 'right' })
+
+  const pages = getNumberOfPages(doc)
+  for (let p = 1; p <= pages; p++) {
+    setPage(doc, p)
+    setFont(doc, 'helvetica', 'normal'); setFontSize(doc, 9); setTextColor(doc, '#6a737d')
+    text(doc, `Page ${p} of {total}`, 105, 290, { align: 'center' })
+  }
+  return { doc, pages }
+}
+
+function generate() {
+  $('error').textContent = ''
+  try {
+    const t0 = performance.now()
+    const { doc, pages } = build()
+    const out = toBlob(doc)
+    const ms = performance.now() - t0
+    if (blobUrl) URL.revokeObjectURL(blobUrl)
+    blob = out
+    blobUrl = URL.createObjectURL(out)
+    $('preview').src = blobUrl
+    $('s-size').textContent = `${(out.size / 1024).toFixed(1)} KB`
+    $('s-time').textContent = `${ms.toFixed(1)} ms`
+    $('s-pages').textContent = String(pages)
+    $('dl').disabled = false
+    $('open').disabled = false
+  } catch (e) {
+    $('error').textContent = e instanceof Error ? e.message : String(e)
+  }
+}
+
+$('gen').addEventListener('click', generate)
+$('dl').addEventListener('click', () => {
+  if (!blobUrl) return
+  const a = document.createElement('a')
+  a.href = blobUrl; a.download = 'invoice.pdf'
+  document.body.append(a); a.click(); a.remove()
+})
+$('open').addEventListener('click', () => {
+  if (!blobUrl) return
+  const win = window.open(blobUrl, '_blank')
+  if (win) win.opener = null
+})
+generate()
+</script>
+</body>
+</html>

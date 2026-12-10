@@ -1,0 +1,66 @@
+{
+  "env": {
+    "date": "2026-11-30",
+    "node": "v22.20.0",
+    "os": "Windows_NT 10.0.26200",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-13450HX",
+    "runs": 5,
+    "task": "text report: N lines, 40 per page, filled header bar per page, Flate-compressed"
+  },
+  "results": [
+    {
+      "lib": "jspdf-lite",
+      "lines": 1000,
+      "ms": 20.2,
+      "loadMs": 12.8,
+      "peakRssMB": 9.3,
+      "outputKB": 28,
+      "pages": 25
+    },
+    {
+      "lib": "jspdf",
+      "lines": 1000,
+      "ms": 26.4,
+      "loadMs": 77.3,
+      "peakRssMB": 22.7,
+      "outputKB": 38,
+      "pages": 25
+    },
+    {
+      "lib": "jspdf-lite",
+      "lines": 10000,
+      "ms": 93.7,
+      "loadMs": 12.7,
+      "peakRssMB": 33.8,
+      "outputKB": 274,
+      "pages": 250
+    },
+    {
+      "lib": "jspdf",
+      "lines": 10000,
+      "ms": 194.5,
+      "loadMs": 71.4,
+      "peakRssMB": 72.8,
+      "outputKB": 360,
+      "pages": 250
+    },
+    {
+      "lib": "jspdf-lite",
+      "lines": 100000,
+      "ms": 680.7,
+      "loadMs": 12.8,
+      "peakRssMB": 108.4,
+      "outputKB": 2757,
+      "pages": 2500
+    },
+    {
+      "lib": "jspdf",
+      "lines": 100000,
+      "ms": 1921.9,
+      "loadMs": 71,
+      "peakRssMB": 240.7,
+      "outputKB": 3597,
+      "pages": 2500
+    }
+  ]
+}

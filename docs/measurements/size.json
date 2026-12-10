@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-03",
+  "node": "v22.20.0",
+  "esbuild": "0.28.2",
+  "settings": "esbuild --bundle --minify --format=esm --platform=browser --target=es2022; gzip -9; brotli 11",
+  "results": [
+    {
+      "scenario": "text only (\"Hello\")",
+      "minKB": 17,
+      "gzipKB": 7.57,
+      "brotliKB": 6.74,
+      "budgetKB": 8,
+      "ok": true
+    },
+    {
+      "scenario": "text + shapes + colours",
+      "minKB": 20.28,
+      "gzipKB": 8.82,
+      "brotliKB": 7.82,
+      "budgetKB": 9,
+      "ok": true
+    },
+    {
+      "scenario": "text + compression",
+      "minKB": 21.99,
+      "gzipKB": 9.84,
+      "brotliKB": 8.81,
+      "budgetKB": 11,
+      "ok": true
+    },
+    {
+      "scenario": "whole main entry",
+      "minKB": 26.44,
+      "gzipKB": 10.78,
+      "brotliKB": 9.6,
+      "budgetKB": 11,
+      "ok": true
+    },
+    {
+      "scenario": "compress only",
+      "minKB": 4.97,
+      "gzipKB": 2.38,
+      "brotliKB": 2.2,
+      "budgetKB": 3,
+      "ok": true
+    },
+    {
+      "scenario": "compat (jsPDF class)",
+      "minKB": 50.26,
+      "gzipKB": 19.72,
+      "brotliKB": 17.6,
+      "budgetKB": 21,
+      "ok": true
+    },
+    {
+      "scenario": "browser save helpers",
+      "minKB": 5.5,
+      "gzipKB": 2.62,
+      "brotliKB": 2.32,
+      "budgetKB": 3,
+      "ok": true
+    }
+  ]
+}

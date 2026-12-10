@@ -1,0 +1,28 @@
+{
+  "extends": "./tsconfig.lib.json",
+  "compilerOptions": {
+    "types": [
+      "node"
+    ],
+    "noEmit": true,
+    "declaration": false,
+    "declarationDir": null,
+    "isolatedDeclarations": false,
+    "rootDir": ".",
+    "allowImportingTsExtensions": false,
+    "paths": {
+      "jspdf-lite": [
+        "./src/lib/entries/index.ts"
+      ],
+      "jspdf-lite/*": [
+        "./src/lib/entries/*.ts"
+      ]
+    }
+  },
+  "include": [
+    "src",
+    "tests",
+    "vitest.config.ts",
+    "vitest.browser.config.ts"
+  ]
+}

@@ -1,0 +1,27 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`deflate output lock > produces the locked bytes at levels 1, 6 and 9 1`] = `
+{
+  "empty@1": "8:aca503def43dc086",
+  "empty@6": "8:aca503def43dc086",
+  "empty@9": "8:aca503def43dc086",
+  "mixed@1": "38828:69cfa6be0109bac0",
+  "mixed@6": "38308:69ef5cbafe8eaa1e",
+  "mixed@9": "38128:6d14be37f0df07b2",
+  "one@1": "9:7bab40b0545897ad",
+  "one@6": "9:7bab40b0545897ad",
+  "one@9": "9:7bab40b0545897ad",
+  "random@1": "4011:dcb2512461afb5ae",
+  "random@6": "4011:dcb2512461afb5ae",
+  "random@9": "4011:dcb2512461afb5ae",
+  "runs@1": "16:2976c73d7ff83cf5",
+  "runs@6": "16:2976c73d7ff83cf5",
+  "runs@9": "16:2976c73d7ff83cf5",
+  "skewed@1": "249:d21b6cb6b7ea1fad",
+  "skewed@6": "249:d21b6cb6b7ea1fad",
+  "skewed@9": "249:d21b6cb6b7ea1fad",
+  "text@1": "78:85517972367657ac",
+  "text@6": "78:85517972367657ac",
+  "text@9": "78:85517972367657ac",
+}
+`;

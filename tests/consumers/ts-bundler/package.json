@@ -1,0 +1,5 @@
+{
+  "name": "consumer-ts-bundler",
+  "private": true,
+  "type": "module"
+}

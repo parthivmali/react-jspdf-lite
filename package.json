@@ -1,0 +1,63 @@
+{
+  "name": "jspdf-lite-workspace",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Workspace for jspdf-lite — the published package is generated in dist-lib/ by scripts/write-lib-manifest.mjs",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build:lib": "node scripts/clean.mjs dist-lib && tsc -p tsconfig.lib.json && node scripts/write-lib-manifest.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
+    "size": "node scripts/size.mjs",
+    "pack:check": "node scripts/pack-check.mjs",
+    "gen:metrics": "node scripts/gen-standard-metrics.mjs",
+    "compare:deps": "node scripts/compare/install-deps.mjs",
+    "compare": "npm run compare:deps && npm run build:lib && node scripts/compare/bundle-size.mjs && node scripts/compare/jspdf-api-inventory.mjs && npm run bench",
+    "check": "npm run lint && npm run typecheck && npm run build:lib && npm run coverage && npm run coverage:ignores && npm run issues:check && npm run api:check && npm run api:coverage && npm run size && npm run pack:check && npm run lint:pkg && npm run consumers:quick",
+    "consumers": "node scripts/consumer-smoke.mjs",
+    "api:check": "node scripts/api-report.mjs --check",
+    "api:update": "node scripts/api-report.mjs",
+    "api:coverage": "node scripts/compare/api-coverage.mjs",
+    "lint:pkg": "publint dist-lib && attw --pack dist-lib --profile esm-only",
+    "coverage:ignores": "node scripts/coverage-ignores.mjs",
+    "issues:fetch": "node scripts/issues/fetch.mjs",
+    "issues:sync": "node scripts/issues/build-ledger.mjs",
+    "issues:check": "node scripts/issues/check.mjs",
+    "bench": "node scripts/compare/bench.mjs && node scripts/compare/report.mjs",
+    "bench:check": "node scripts/compare/bench-regression.mjs",
+    "mutation": "stryker run",
+    "test:full": "node scripts/test-full.mjs",
+    "example": "npm run build:lib && node examples/quick-start.mjs",
+    "test:browser": "vitest run -c vitest.browser.config.ts",
+    "consumers:quick": "node scripts/consumer-smoke.mjs --only node-esm,node-require,ts-bundler,ts-node16,ts-nodenext",
+    "ci:local": "node scripts/ci-local.mjs"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@eslint/js": "^10.0.1",
+    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.1.1",
+    "@types/node": "^24.19.4",
+    "@vitest/browser-playwright": "^5.1.2",
+    "@vitest/coverage-v8": "^5.1.2",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "pdfjs-dist": "^6.5.438",
+    "playwright": "^1.65.1",
+    "publint": "^0.3.25",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "qs": "^6.17.1",
+    "@stryker-mutator/core": {
+      "minimatch": "^11.0.9"
+    }
+  }
+}

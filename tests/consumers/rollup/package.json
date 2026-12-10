@@ -1,0 +1,9 @@
+{
+  "name": "consumer-rollup",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@rollup/plugin-node-resolve": "16.0.3",
+    "rollup": "4.69.1"
+  }
+}
